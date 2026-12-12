@@ -7,6 +7,6 @@ Ideas for the next version of this site, made with Claude on 21 Nov 2026. Not pa
 
 The words in the mockups are Claude's placeholder copy, not Sameer's.
 
-`web/site/*.html` are built and self-contained. To rebuild after editing `web/site/src/`: `cd web/site && python3 build.py` (`head.html` is the house-style kit from `house-style/scripts/design_system.py --inline`; `data.js` is the post list taken from this repo).
+`web/site/*.html` are built and self-contained. To rebuild after editing `web/site/src/`: `cd web/site && python3 build.py` (`head.html` is the house-style kit from `sameer-kit/house-style/scripts/design_system.py --inline` (spm1001/sameer-kit; it was the house-style repo until 12 Dec 2026); `data.js` is the post list taken from this repo).
 
 Moved here on 12 Dec 2026 from the private repo `spm1001/site-sketches` (now archived), which keeps the original history and the session handoff.
