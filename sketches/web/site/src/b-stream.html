@@ -1,0 +1,48 @@
+<!-- title: Sameer Modha (mockup B: found, learned, made) -->
+<div class="mock">Mockup B: found, learned, made, said. Small things are welcome too, so the page fills itself. <a href="index.html">Back to the overview</a></div>
+<main class="page">
+  <header class="site-head">
+    <div class="name">Sameer Modha</div>
+    <div class="grey">Things I've found, learned, made and said, about measurement, media and building with machines.</div>
+    <nav><a href="#">About</a><a href="c-map.html">Start here</a><a href="#">Feed</a><a href="#">Email me</a></nav>
+  </header>
+  <p class="small grey">The first six entries are examples Claude wrote from things you did this month. Your words would replace them; the shape is the point.</p>
+
+  <div class="filters" role="group" aria-label="Show">
+    <button aria-pressed="true" data-f="all">Everything</button><button data-f="Found">Found</button><button data-f="Learned">Learned</button><button data-f="Made">Made</button><button data-f="Said">Said</button><button data-f="Wrote">Wrote</button>
+  </div>
+
+  <div id="stream">
+    <div class="e" data-k="Made"><div class="k"><b>Made</b>21 Nov</div><div>
+      <p><a href="https://tube.atlas-cloud.ts.net/site-sketches/drystone/">Drystone, the opposite of Slopstrap</a>. Mike Lacher's <a href="https://slopstrap.mikelacher.com">Slopstrap</a> makes any site look hastily vibecoded. I asked Claude for the precise opposite, cutting wherever “opposite” meant nothing. The opposite of an eyebrow is no eyebrow. The literal version came out looking like a parish newsletter from 1670.</p></div></div>
+
+    <div class="e" data-k="Found"><div class="k"><b>Found</b>20 Nov</div><div>
+      <p><a href="https://claude.com/resources/articles">Anthropic's articles on building with Claude</a>. There are 289 of them, so I had a Claude sieve them overnight for the ones worth reading. The shortlist would go here.</p></div></div>
+
+    <div class="e" data-k="Learned"><div class="k"><b>Learned</b>20 Nov</div><div>
+      <p>A condensing boiler only condenses when the water coming back to it is cool enough. Run it hot and fast and you lose the free heat in the steam. Low and slow wins, which keeps turning out to be true of other things too.</p></div></div>
+
+    <div class="e" data-k="Found"><div class="k"><b>Found</b>1 Nov</div><div>
+      <blockquote>“The AI cost of JavaScript frameworks.”<cite>Nolan Lawson, 28 October 2026. <a href="https://nolanlawson.com/2026/10/28/the-ai-cost-of-javascript-frameworks/">Read it</a></cite></blockquote>
+      <p>He had agents build the same app on each framework and counted the tokens. We turned out to live at the cheap end already, mostly by accident.</p></div></div>
+
+    <div class="e" data-k="Made"><div class="k"><b>Made</b>4 Oct</div><div>
+      <p>A house style for everything Claude draws for me: white page, one blue for the story, one red pen note, a yellow highlighter, a slightly wobbly pencil line. <mark>Unpolished, not unfinished.</mark></p></div></div>
+
+    <div class="e" data-k="Learned"><div class="k"><b>Learned</b>2 Oct</div><div>
+      <p>Lid on, shallots sweat; lid off, they fry. The lid caps the pan near 100°C, because the trapped water can't get hotter than it boils. So the lid is a thermostat.</p></div></div>
+
+    <div id="real"></div>
+  </div>
+
+  <div class="foot">Short entries live in one file each, a few lines long. Long ones get a page. <a href="#">RSS</a> carries both; LinkedIn gets the long ones only.</div>
+</main>
+<script>
+const map={talk:'Said',speech:'Said',podcast:'Said',interview:'Said',essay:'Wrote',column:'Wrote',note:'Wrote',notes:'Wrote',demo:'Made','book notes':'Learned'};
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+document.getElementById('real').innerHTML=POSTS.slice(0,10).map(p=>{const k=map[p.k]||'Wrote',long=p.w>900;
+  return `<div class="e ${long?'long':''}" data-k="${k}"><div class="k"><b>${k}</b>${+p.d.slice(8,10)} ${M[+p.d.slice(5,7)-1]} ${p.d.slice(0,4)}</div><div>${long?`<div class="t"><a href="${p.u}">${p.t}</a></div><p class="grey">${p.s}</p>`:`<p><a href="${p.u}">${p.t}</a>${/[?!.]$/.test(p.t)?'':'.'} ${p.s}</p>`}</div></div>`}).join('');
+const bs=[...document.querySelectorAll('.filters button')];
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('#stream .e').forEach(e=>e.style.display=(b.dataset.f==='all'||e.dataset.k===b.dataset.f)?'':'none')});
+</script>

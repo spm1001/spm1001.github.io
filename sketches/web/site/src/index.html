@@ -1,0 +1,91 @@
+<!-- title: Your site: three looks, and what else it could be -->
+<main class="page">
+  <p class="small grey">For Sameer, 21 November 2026. Mockups of spm1001.planetmodha.com in the house style, after the Drystone page.</p>
+  <h1 style="font-size:var(--font-size-head);line-height:var(--font-lineHeight-head);margin:0 0 var(--space-2)">The site stopped because posting was work. Make posting a sentence, and give people a reason to come back.</h1>
+
+  <h2>Thirty-six pieces in ten years, and nothing for eleven months</h2>
+  <div id="strip"></div>
+  <p class="small grey">Each dot is a published piece, by its original date (many were backfilled in 2025). Source: the site's repo, 21 November 2026.</p>
+  <p>The site runs on Hugo with two borrowed themes pulled in as git submodules. Six theme files are overridden locally, five decision records explain why, and there's a written protocol for updating the theme without breaking them. Every post needs both a <code>description</code> and a <code>summary</code>, because one feeds the cards on the site and the other feeds LinkedIn. None of that is hard for a Claude. All of it was a reason not to post on a Tuesday evening.</p>
+  <p>Two things are already there and worth building on. Twenty of the thirty-six pieces carry <mark>“2025 Hindsight”</mark> notes, where you mark your own old calls. And a draft, “Accessibility for the agent era”, has been waiting since 14 December 2025.</p>
+
+  <h2>Three looks, all the Drystone idea in your house style</h2>
+  <p>They differ in what the front door is. Open each on your phone; they're live.</p>
+  <dl>
+    <dt><a href="a-notebook.html">A. The notebook</a></dt>
+    <dd>One column: a dated “Now” paragraph, then everything by year, one line each. The quietest, and the closest to the opposite-in-spirit page. It is honest about gaps, so it shows the eleven months.</dd>
+    <dt><a href="b-stream.html">B. Found, learned, made, said</a></dt>
+    <dd>Simon Willison's shape, which you already named in “Found, learned, made”. A link and two lines counts as a post, so the page fills from things you do anyway. The examples are from this month.</dd>
+    <dt><a href="c-map.html">C. Start here</a></dt>
+    <dd>The front door is a drawing of your argument across ten years, with the pieces hung on it. It's for the person who has just heard you speak. It's my reading of your argument, so you'd redraw it.</dd>
+    <dt><a href="d-essay.html">And an essay page</a></dt>
+    <dd>Your 2021 “Signal and the eyeball”, with its hindsight note in red pen in the margin, a drawing, and a log of what changed since.</dd>
+  </dl>
+  <p>These fit together rather than compete. My pick: <strong>A as the home, with B's small entries mixed into the list, and C as a “Start here” page</strong> linked from the top.</p>
+
+  <h2>Keep Hugo, drop the theme, and teach a Claude to post</h2>
+  <div id="pipe"></div>
+  <p class="small grey">The path a post would take.</p>
+  <p><strong>Keep</strong> Hugo (one program, fast, already makes the RSS that LinkedIn reads), the repo, GitHub Pages, and the feed's address, so nothing downstream breaks.</p>
+  <p><strong>Drop</strong> both borrowed themes for about eight small templates of our own in the house style. The submodules, the override protocol and the decision records retire with them.</p>
+  <p><strong>One folder per piece.</strong> <code>content/2026/drystone/index.md</code>, with whatever it uses sitting beside it: pictures, or an interactive page like this one. Short entries are a single small file. The front matter is a title, a date, a kind, and one summary line that feeds both the site and LinkedIn.</p>
+  <p><strong>Write wherever you are.</strong> Say “post this” to any Claude, on the phone or at the desk, with a link, a thought or a file. It writes the file in the right place, shows you the page, and publishes when you say yes. Or open the file in MarkEdit and edit it yourself. That verb is a small skill, not a content management system.</p>
+
+  <h2>Make it a place to play with the ideas and check the record, not only to read</h2>
+  <p>Before any of these, the question I'm meant to ask: who is the first person, by when, and what brings them back? My guess is that it's whoever hears you speak next, the week after the talk. Most of the ideas below are for them.</p>
+
+  <div class="idea"><h3>1. A toy for each big idea</h3>
+  <p>Each argument gets something you can play with. “Present value of past spend” becomes a slider: how fast does an ad's effect fade, and what is last year's spend still worth? “Why regional tests work” becomes a toy country where you guess the lift before the noise clears, which is Veritasium's move: predict first, then see. Bret Victor called these <a href="https://worrydream.com/ExplorableExplanations/">explorable explanations</a>; Nicky Case's <a href="https://ncase.me/polygons/">Parable of the Polygons</a> is the famous one. They used to take weeks. With Claude and the house kit, one takes an afternoon.</p>
+  <p class="who">For: an advertiser's finance person, forwarded a link after your talk. Brings them back: a new toy each time you make a new argument.</p></div>
+
+  <div class="idea"><h3>2. A track record</h3>
+  <p>You already grade yourself: “Meta did indeed weather ATT and come out stronger.” Gather the calls into one page, with the claim, the date, what happened, and right, wrong or too early. Hardly anyone in this industry does it. It's a measurement person's CV, and it's how a sceptic would want to judge you.</p>
+  <p class="who">For: anyone deciding whether to believe your next prediction. Brings them back: a yearly rescoring, the way Scott Alexander scores his annual predictions.</p></div>
+
+  <div class="idea"><h3>3. Talks in their best version</h3>
+  <p>You have twelve talks, podcasts and interviews on the site, mostly as embeds. Each could have the deck, the talk written out as prose, the one drawing that carries it, and the questions people asked afterwards.</p>
+  <p class="who">For: people who were in the room and want the argument to send on.</p></div>
+
+  <div class="idea"><h3>4. The workshop</h3>
+  <p>Field notes on leading with Claude as a non-engineer: the house style, the Drystone joke, how a session runs, what went wrong. “Many mini mes” and the Builder Summit piece are the start of it. You'd choose what's public, piece by piece.</p>
+  <p class="who">For: peers asking how you work, and your own team.</p></div>
+
+  <div class="idea"><h3>5. Readable by agents as well as people</h3>
+  <p>Your December draft becomes the site's own practice: every page also served as plain markdown, a <code>llms.txt</code> for machines and a <code>humans.txt</code> for people. Then someone's Claude can read the whole archive and answer “what does Sameer think about outcome measurement?” Slopstrap has a page for agents; you'd have one for both.</p>
+  <p class="who">For: the reader who arrives through their own assistant, which is more of them each month.</p></div>
+
+  <div class="idea"><h3>6. A Now paragraph</h3>
+  <p>One dated paragraph on what you're working on, after Derek Sivers's <a href="https://nownownow.com/about">/now</a> idea. It's the cheapest way to show the place is alive between posts.</p></div>
+
+  <h2>What I'd do first</h2>
+  <p>Rebuild on look A with our own templates, publish the agent-era draft as its first new piece, add the Now paragraph and the “post this” skill, then make one toy for your next talk. The track record follows from the hindsight notes you've already written.</p>
+</main>
+<script>
+document.fonts.ready.then(()=>{
+  const W=620,H=170,x0=70,x1=W-20,t0=2015,t1=2027;
+  const X=d=>{const [y,m,dd]=d.split('-').map(Number);return x0+((y+(m-1)/12+dd/365)-t0)/(t1-t0)*(x1-x0)};
+  const ctx=House.canvas(document.getElementById('strip'),W,H,5);
+  const rows=[['Said',['talk','speech','podcast','interview']],['Wrote',['essay','column','note','notes']],['Learned, made',['book notes','demo']]];
+  rows.forEach(([name,ks],i)=>{const y=34+i*36;
+    House.text(ctx,0,y+4,name,{fill:'var(--color-ink-2)'});
+    House.rule(ctx,x0,y,x1,y,{stroke:'#e2e2e2',width:1});
+    const seen={};
+    POSTS.filter(p=>ks.includes(p.k)).forEach(p=>{const k=p.d.slice(0,7);seen[k]=(seen[k]||0)+1;
+      House.dot(ctx,X(p.d)+(seen[k]-1)*6,y,{fill:'#5a5a5a',r:3.5,title:p.d+' · '+p.t})});
+  });
+  for(let y=t0;y<=2026;y++)House.text(ctx,X(y+'-01-01'),H-30,(y===t0||y%5===0)?String(y):'',{fill:'var(--color-ink-3)'});
+  House.rule(ctx,x0,H-44,x1,H-44,{stroke:'#9a9a9a',width:1});
+  House.pen(ctx,X('2023-01-01'),H-8,'Nothing for eleven months',{to:[X('2026-06-01'),66],from:[X('2023-01-01')+150,H-18]});
+
+  House.flow(document.getElementById('pipe'),{colWidth:160,rowHeight:62,seed:9,
+    colHeads:['You','Claude','You again','Everyone'],
+    nodes:[{id:'say',label:'Say “post this”',sub:'a link, a thought, a file',col:0,row:0},
+      {id:'edit',label:'Or edit the file',sub:'MarkEdit on the Mac',col:0,row:1,role:'context'},
+      {id:'file',label:'Writes the file',sub:'right folder, right kind',col:1,row:0},
+      {id:'look',label:'See it first',sub:'a private preview',col:2,row:0,role:'story'},
+      {id:'site',label:'The site',col:3,row:0},
+      {id:'feed',label:'RSS and email',col:3,row:1,role:'context'},
+      {id:'li',label:'LinkedIn',sub:'long pieces only',col:3,row:2,role:'context'}],
+    edges:[['say','file','story'],['edit','look'],['file','look','story'],['look','site','story'],['look','feed'],['look','li']]});
+});
+</script>

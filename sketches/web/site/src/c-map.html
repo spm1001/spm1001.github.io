@@ -1,0 +1,39 @@
+<!-- title: Sameer Modha (mockup C: start here) -->
+<div class="mock">Mockup C, start here. The front door is a drawing of the argument, and the pieces hang off it. <a href="index.html">Back to the overview</a></div>
+<main class="page">
+  <header class="site-head">
+    <div class="name">Sameer Modha</div>
+    <div class="grey">Measurement, media, and the data in between.</div>
+    <nav><a href="a-notebook.html">Everything, by date</a><a href="#">About</a><a href="#">Feed</a><a href="#">Email me</a></nav>
+  </header>
+
+  <h2>Ten years of writing make one argument: [the one-line argument, in Sameer's words — still to write]</h2>
+  <p>Platforms won by selling the targeting signal, not just the space in front of your eyes. That made <mark>selling eyeballs</mark> a losing game for TV. So TV has to show what it does for a business, and broadcasters are better off doing that together.</p>
+  <div id="map"></div>
+  <p class="small grey">Claude's reading of 36 pieces, 2015 to 2025. Each label is a piece; click through to read it. Redraw it if I've got your argument wrong.</p>
+
+  <h2>Side roads</h2>
+  <h3>Building with machines</h3>
+  <ul><li><a href="#">Many mini mes</a> <span class="small grey">2025</span></li><li><a href="#">Build it and they will have fun</a> <span class="small grey">2025, the Anthropic Builder Summit</span></li><li>Accessibility for the agent era <span class="small grey">a draft since December 2025</span></li></ul>
+  <h3>How to think</h3>
+  <ul><li><a href="#">How to read</a> <span class="small grey">2017</span></li><li>Book notes on <a href="#">Messy</a>, <a href="#">Black box thinking</a> and <a href="#">The hard thing about hard things</a> <span class="small grey">2016</span></li></ul>
+  <h3>The open web, before it closed</h3>
+  <ul><li><a href="#">Whose browser is it anyway?</a>, <a href="#">On being a vegetarian butcher</a>, <a href="#">Fear geeks bearing gifts</a> <span class="small grey">2015–16, ad blocking and AMP</span></li></ul>
+</main>
+<script>
+document.fonts.ready.then(()=>House.flow(document.getElementById('map'),{
+  colWidth:205,rowHeight:74,seed:7,
+  colHeads:['What changed','What it means for TV','What we do about it'],
+  nodes:[
+    {id:'plat',label:'Platforms won',sub:'2015 · The fight of our lives',col:0,row:0},
+    {id:'sig',label:'Signal beat space',sub:'2021 · The signal and the eyeball',col:0,row:1},
+    {id:'coax',label:'Coax met IP',sub:'2025 · Chickens of convergence',col:0,row:2,role:'context'},
+    {id:'eye',label:'Eyeballs aren’t enough',sub:'2025 · The Media Leader',col:1,row:0},
+    {id:'fair',label:'A fair contest',sub:'2025 · Beet.TV',col:1,row:2,role:'context'},
+    {id:'out',label:'Measure outcomes',sub:'2023–24 · ASI talks',col:2,row:0,role:'story'},
+    {id:'aud',label:'Audiences as hypotheses',sub:'2025 · Marketing Week',col:2,row:2,role:'context'},
+    {id:'tgt',label:'Hit a moving target',sub:'2025 · FTVA Global',col:2,row:3,role:'context'}],
+  edges:[['plat','eye'],['sig','eye','story'],['eye','out','story'],['coax','fair'],['fair','aud'],['fair','tgt']],
+  note:{x:215,y:132,text:['The argument','I keep making'],to:[470,62]}
+}));
+</script>

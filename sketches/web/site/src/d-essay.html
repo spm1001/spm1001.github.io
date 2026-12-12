@@ -1,0 +1,45 @@
+<!-- title: The signal and the eyeball (mockup: an essay page) -->
+<div class="mock">An essay page, using your real 2021 piece. The hindsight note moves into the margin in red pen, and the page keeps a log of what changed. <a href="index.html">Back to the overview</a></div>
+<main class="page">
+  <header class="site-head">
+    <nav style="margin:0"><a href="a-notebook.html">Sameer Modha</a></nav>
+  </header>
+  <h1 style="font-size:var(--font-size-head);line-height:var(--font-lineHeight-head);margin:0 0 4px">The signal and the eyeball</h1>
+  <p class="small grey">Essay · 18 April 2021 · 7 minutes · last annotated 2025</p>
+
+  <p class="pen margin">2025 Hindsight: Pretty good again I think. Or maybe I'm just not self-critical enough. Meta did indeed weather ATT and come out stronger. I need to re-read those papers though.</p>
+
+  <p>As the rest of the ad world chews through the impact of various privacy preserving changes that are happening, there’s an interesting piece <a href="https://www.linkedin.com/pulse/what-audiences-inside-amazon-dsp-eldad-sotnick-yogev/">here</a> about Amazon’s DSP, from Eldad at <em>We Are Liberty</em>, which got me thinking again about signals and eyeballs.</p>
+  <p>Amazon's targeting data is probably household level for the most part (unless you think people actually bother picking their way through Amazon’s two different, insanely fiddly methods of disambiguating members of a family) but it’s still a rich combination of media consumption and purchase interest (just like Google) gated behind the Amazon bidder and serving ads in a variety of places both on and off Amazon.</p>
+
+  <h2>Pubson's Choice</h2>
+  <p>But who is making money here? If I'm a publisher, is it better for me to price my eyeballs using someone else's targeting signal and split the money with them? Or should I go it alone? Some people are peddling the idea that media money should only be spent on 'working media' i.e. on the space itself and not the signals.</p>
+  <div id="fig"></div>
+  <p class="small grey">Where an advertiser's money goes once targeting is part of the product. Drawn for this page.</p>
+  <p class="grey">[…the rest of the essay…]</p>
+
+  <h2>What's changed since</h2>
+  <table>
+    <thead><tr><th>When</th><th>What</th></tr></thead>
+    <tbody>
+      <tr><td class="grey">18 Apr 2021</td><td>Published</td></tr>
+      <tr><td class="grey">2025</td><td>Hindsight added: Meta weathered ATT</td></tr>
+      <tr><td class="grey">2026</td><td class="grey">Your next note goes here</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot">Read this as <a href="#">plain text</a> · <a href="#">Reply by email</a> · Cited: Bergemann and Bonatti, <a href="http://www.mit.edu/~bonatti/selling_cookies.pdf">Selling cookies</a> (2015)</div>
+</main>
+<script>
+document.fonts.ready.then(()=>House.flow(document.getElementById('fig'),{
+  colWidth:200,rowHeight:64,seed:3,
+  colHeads:['Who pays','What they pay for','Who gets it'],
+  nodes:[
+    {id:'adv',label:'Advertiser',col:0,row:0},
+    {id:'space',label:'The space',sub:'the eyeball',col:1,row:0,role:'context'},
+    {id:'sig',label:'The signal',sub:'who it is, what they buy',col:1,row:1,role:'story'},
+    {id:'pub',label:'Publisher',col:2,row:0,role:'context'},
+    {id:'own',label:'Data owner',col:2,row:1}],
+  edges:[['adv','space'],['adv','sig','story'],['space','pub'],['sig','own','story']]
+}));
+</script>

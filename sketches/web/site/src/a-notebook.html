@@ -1,0 +1,30 @@
+<!-- title: Sameer Modha (mockup A: the notebook) -->
+<div class="mock">Mockup A, the notebook. One column, one line per piece, nothing else. <a href="index.html">Back to the overview</a></div>
+<main class="page">
+  <header class="site-head">
+    <div class="name">Sameer Modha</div>
+    <div class="grey">Measurement, media, and the data in between.</div>
+    <nav><a href="#">About</a><a href="c-map.html">Start here</a><a href="#">Talks</a><a href="#">Feed</a><a href="#">Email me</a></nav>
+  </header>
+
+  <h2>Now</h2>
+  <p>I lead ITV's Measurement Innovation Team: eight people building tools that show what TV advertising does for a business, in terms a finance team will accept. Most of what I make, I now make with Claude, and I'm writing about how that works.</p>
+  <p class="small grey">Updated 21 November 2026. <span class="pen">Draft for you to rewrite: it's the one paragraph that has to be in your words.</span></p>
+
+  <div id="list"></div>
+
+  <div class="foot">Every page here is also plain text: add <code>.md</code> to its address. For machines, <a href="#">llms.txt</a>; for people, <a href="#">humans.txt</a>. <a href="#">RSS</a> · <a href="#">Subscribe by email</a>. Nothing on this site is the view of any employer, past or present.</div>
+</main>
+<script>
+const byYear={};POSTS.forEach(p=>{(byYear[p.d.slice(0,4)]??=[]).push(p)});
+const years=Object.keys(byYear).sort().reverse();
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let h='',prev=null;
+for(const y of years){
+  if(prev&&prev-y>1)h+=`<p class="gap">${+y+1===prev-1?prev-1:(+y+1)+'–'+(prev-1)}: nothing</p>`;
+  h+=`<h2>${y}</h2>`;
+  for(const p of byYear[y])h+=`<div class="row"><div class="when">${+p.d.slice(8,10)} ${M[+p.d.slice(5,7)-1]}</div><div class="what"><a href="${p.u}">${p.t}</a> <span class="kind">${p.k}</span><div class="s">${p.s}</div></div></div>`;
+  prev=+y;
+}
+document.getElementById('list').innerHTML='<p class="gap">2026: nothing yet</p>'+h;
+</script>

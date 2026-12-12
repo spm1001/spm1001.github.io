@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drystone — the opposite of Slopstrap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- the switch (same in every mode) ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+.switch{position:sticky;top:0;z-index:50;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;justify-content:center;
+  padding:.55rem .75rem;background:#e9e9e9;border-bottom:1px solid #bbb;font:14px/1.2 -apple-system,system-ui,sans-serif;color:#222}
+.switch span{margin-right:.25rem;color:#555}
+.switch button{font:inherit;border:1px solid #999;background:#fff;color:#222;padding:.4rem .7rem;border-radius:4px;cursor:pointer}
+.switch button[aria-pressed=true]{background:#222;color:#fff;border-color:#222}
+.modenote{font:14px/1.45 -apple-system,system-ui,sans-serif;background:#f6f6f6;color:#333;border-bottom:1px solid #ddd;padding:.6rem 1rem;text-align:center}
+.modenote a{color:inherit}
+
+/* variant visibility: hide what isn't this mode */
+.m-slop .vl,.m-slop .vp,.m-lit .vs,.m-lit .vp,.m-spi .vs,.m-spi .vl{display:none!important}
+
+.wrap{max-width:780px;margin:0 auto;padding:0 1.25rem;position:relative;z-index:1}
+section.c{margin:0 0 4.5rem}
+pre{white-space:pre-wrap;word-break:break-word}
+
+/* =====================================================================
+   SLOP — roughly the original, rebuilt by hand (hastily, as is proper)
+   ===================================================================== */
+.m-slop{background:#05060f;color:#94a3b8;font:16px/1.6 Inter,system-ui,sans-serif}
+.m-slop .page{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;overflow:hidden;position:relative}
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:0}
+.m-lit .orbs,.m-spi .orbs{display:none}
+.orb{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+.orb.a{background:#7c3aed;top:-120px;left:-120px}
+.orb.b{background:#06b6d4;bottom:-160px;right:-140px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(120px,80px) scale(1.2)}}
+.s-banner{background:linear-gradient(90deg,#7c3aed,#db2777,#06b6d4);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:.45rem}
+.s-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px;color:#cbd5e1;flex-wrap:wrap}
+.s-logo{font-weight:800;color:#fff}
+.s-logo i{font-style:normal;font-size:11px;border:1px solid #7c3aed;border-radius:99px;padding:1px 6px;margin-left:6px;color:#c4b5fd}
+.s-btn{display:inline-block;border:0;border-radius:12px;padding:.75rem 1.2rem;font:600 15px Inter,sans-serif;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#7c3aed,#db2777 55%,#06b6d4);box-shadow:0 0 24px rgba(124,58,237,.55),inset 0 1px 0 rgba(255,255,255,.3);margin:.25rem}
+.s-btn.ghost{background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.s-btn.rain{background:conic-gradient(from 0deg,#f43f5e,#f59e0b,#22c55e,#06b6d4,#8b5cf6,#f43f5e)}
+.s-btn.sm{padding:.4rem .7rem;font-size:12px}.s-btn.lg{padding:1rem 1.6rem;font-size:18px}
+.s-pill{display:inline-flex;align-items:center;gap:.45rem;font-size:13px;color:#e2e8f0;border:1px solid rgba(139,92,246,.5);background:rgba(139,92,246,.12);border-radius:99px;padding:.3rem .8rem;box-shadow:0 0 18px rgba(139,92,246,.35)}
+.dot{width:.55rem;height:.55rem;border-radius:50%;display:inline-block;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:ping 1.6s infinite}
+.dot.p{background:#a855f7;animation-delay:-.4s}.dot.c{background:#22d3ee;animation-delay:-.8s}.dot.a{background:#f59e0b}.dot.r{background:#f43f5e;animation-delay:-1.1s}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.s-hero{text-align:center;padding:4rem 0 3rem}
+.s-hero h1{font-size:clamp(3rem,11vw,5.5rem);line-height:1;margin:1.2rem 0 .8rem;font-weight:800;letter-spacing:-.04em;
+  background:linear-gradient(90deg,#f0abfc,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-hero h2{color:#fff;font-size:1.6rem;margin:.2rem 0 1rem}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#c084fc}
+.s-code{text-align:left;background:rgba(8,10,25,.85);border:1px solid rgba(139,92,246,.5);border-radius:16px;margin:2rem auto 0;box-shadow:0 0 40px rgba(124,58,237,.35);overflow:hidden}
+.s-code .bar{display:flex;gap:.4rem;align-items:center;padding:.6rem .9rem;border-bottom:1px solid rgba(255,255,255,.07);font:12px 'JetBrains Mono',monospace;color:#64748b}
+.s-code .bar b{width:.7rem;height:.7rem;border-radius:50%;background:#f43f5e}.s-code .bar b+b{background:#f59e0b}.s-code .bar b+b+b{background:#22c55e;margin-right:.6rem}
+.s-code pre{margin:0;padding:1rem 1.1rem;font:13px/1.6 'JetBrains Mono',monospace;color:#cbd5e1}
+.s-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.3rem}
+.s-h .n{font:600 12px 'JetBrains Mono',monospace;color:#c4b5fd;border:1px solid rgba(139,92,246,.4);border-radius:99px;padding:2px 8px}
+.s-h h3{color:#fff;font-size:1.6rem;margin:0;letter-spacing:-.02em}
+.s-h code{font:600 11px 'JetBrains Mono',monospace;color:#6ee7b7;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);border-radius:99px;padding:2px 8px;text-transform:uppercase}
+.s-card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.2rem;backdrop-filter:blur(12px);margin:.9rem 0;box-shadow:0 0 30px rgba(124,58,237,.12)}
+.s-card .s-card{background:rgba(255,255,255,.05)}
+.s-chip{display:inline-flex;align-items:center;gap:.5rem;font:12px 'JetBrains Mono',monospace;color:#e2e8f0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:.3rem .7rem;margin:.2rem}
+.bl{border-left:4px solid #8b5cf6!important}.bl.c{border-left-color:#22d3ee!important}.bl.e{border-left-color:#10b981!important}.bl.a{border-left-color:#f59e0b!important}.bl.k{border-left-color:#ec4899!important}
+.s-badge{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.06em;border-radius:99px;padding:.25rem .6rem;margin:.2rem;color:#fff;background:linear-gradient(90deg,#7c3aed,#db2777)}
+.s-badge.g{background:rgba(16,185,129,.2);color:#6ee7b7}.s-badge.c{background:rgba(34,211,238,.18);color:#67e8f9}.s-badge.a{background:rgba(245,158,11,.18);color:#fcd34d}
+.grad{background:linear-gradient(90deg,#f0abfc,#818cf8,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad.hot{background-image:linear-gradient(90deg,#f472b6,#6366f1)}
+.mark{background:linear-gradient(transparent 70%,rgba(236,72,153,.55) 70%);padding:0 .1em;border-radius:3px}
+.s-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:.8rem}
+.s-grid>div{margin:0}
+.sp7{grid-column:span 7}.sp5{grid-column:span 5}.sp4{grid-column:span 4}.sp8{grid-column:span 8}.sp12{grid-column:span 12}
+.s-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.s-stat .v{font-size:2.2rem;font-weight:800;color:#fff}
+.s-stat .d{font-size:12px;color:#6ee7b7}
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.marq div{display:flex;gap:2.5rem;width:max-content;animation:marq 22s linear infinite;color:#cbd5e1;font-weight:800;font-size:1.1rem}
+@keyframes marq{to{transform:translateX(-50%)}}
+.s-quote .stars{color:#fbbf24}
+.s-quote footer{font-size:13px;color:#cbd5e1;margin-top:.5rem}
+.s-kicker{text-align:center;font:12px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#64748b;text-transform:uppercase}
+.s-big{text-align:center;color:#fff;font-size:2.2rem;line-height:1.15;letter-spacing:-.03em;margin:1rem 0}
+
+/* =====================================================================
+   LITERAL — every attribute swapped for its antonym. Nothing is cut.
+   ===================================================================== */
+.m-lit{background:#faf9f0;color:#0a0a0a;font:17px/1.55 'IM Fell English',Georgia,serif}  /* #05060f inverted */
+.l-banner{background:#83f6aa;/* gradient → flat */ color:#000;text-align:center;font-size:13px;padding:.45rem}
+.l-nav{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-top:1px solid #000;font-size:15px;flex-wrap:wrap}
+.l-hero{text-align:center;padding:4rem 0 3rem}
+.l-hero h1{font:400 clamp(1rem,4vw,1.3rem) 'IM Fell English SC',serif;letter-spacing:.3em;margin:0 0 .6rem;color:#74a309}
+.l-hero h2{font-size:.95rem;font-weight:400;margin:.2rem 0 1rem}
+.l-btn{display:inline-block;font:inherit;font-size:13px;background:#faf9f0;color:#555;border:0;border-radius:0;padding:.2rem .4rem;margin:.25rem;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35);cursor:default}  /* glow out → shadow in */
+.l-btn.lg{font-size:10px}.l-btn.sm{font-size:20px}
+.l-h{margin-bottom:.4rem}
+.l-h h3{font-weight:400;font-size:1.05rem;margin:0}
+.l-h .was{font-size:.85rem;color:#666;font-style:italic}
+.l-h .n{color:#74a309}
+.l-box{border:0;border-right:1px solid #74a309;padding:.6rem .8rem;margin:.6rem 0;box-shadow:inset 0 0 14px rgba(0,0,0,.12)}
+.l-sq{display:inline-flex;align-items:center;gap:.5rem;font-size:14px;margin:.2rem .6rem .2rem 0}
+.l-sq b{width:.6rem;height:.6rem;border:1px solid #000;display:inline-block}
+.l-label{font:13px 'IM Fell English SC',serif;letter-spacing:.04em;margin-right:1rem;text-transform:lowercase;color:#333}
+.over{text-decoration:overline;text-decoration-color:#74a309;text-decoration-thickness:1px}
+.sans{font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:400}
+.l-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0;border:1px solid #000}
+.l-grid>div{border:1px solid #000;padding:.5rem;font-size:14px;box-shadow:inset 0 0 10px rgba(0,0,0,.15)}
+.l-nest{border:1px solid #000;padding:1rem;width:220px}
+.l-nest .l-nest{width:auto}
+.l-stat .v{font-size:1rem}
+.l-stat .d{font-size:13px;color:#dd2c11}
+.l-quote{font-size:14px}
+
+/* =====================================================================
+   SPIRIT — what a careful person would do. Absence where absence is the answer.
+   ===================================================================== */
+.m-spi{background:#fff;color:#111;font:19px/1.6 'Source Serif 4',Georgia,serif}
+.m-spi .wrap{max-width:36em}
+.p-nav{padding:1.5rem 1.25rem 0;max-width:36em;margin:0 auto;font-size:16px;color:#333}
+.p-nav a{color:#111}
+.p-hero{padding:3.5rem 0 2.5rem}
+.p-hero h1{font-weight:600;font-size:1.25rem;margin:0}
+.p-hero p.t{font-size:1.6rem;line-height:1.3;margin:.4rem 0 1rem}
+.m-spi a{color:#111;text-decoration-thickness:1px;text-underline-offset:3px}
+.p-h h3{font-weight:600;font-size:1.05rem;margin:0}
+.p-h .n{font-variant-numeric:oldstyle-nums;color:#666;margin-right:.4rem;font-weight:400}
+.p-h del{color:#999;text-decoration-color:#c8102e;text-decoration-thickness:2px;font-size:.85rem;font-weight:400;display:block}
+.p-cut{color:#444;margin:.3rem 0 0}
+.p-cut::before{content:"cut. ";font-style:normal;color:#c8102e;font-weight:600}
+.edit del{color:#111;text-decoration-color:#c8102e;text-decoration-thickness:2px}
+.edit ins{text-decoration:none;color:#c8102e;font-size:.9em;vertical-align:.35em;margin-left:.1em}
+.p-code{font:15px/1.6 ui-monospace,Menlo,monospace;background:none;border-left:0;padding:0;margin:.8rem 0}
+.fn{font-size:.85em;color:#333;border-top:1px solid #ccc;padding-top:.5rem;margin-top:1rem}
+sup{line-height:0}
+.p-stats{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;margin:.6rem 0}
+.p-stats dt{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.p-stats dd{margin:0}
+blockquote{margin:.8rem 0;padding:0}
+blockquote footer{font-size:.9em;color:#444;margin-top:.3rem}
+
+/* ---------- shared bits ---------- */
+footer.end{padding:3rem 1.25rem 4rem;text-align:center;font-size:14px}
+.m-slop footer.end{color:#64748b}
+.m-spi footer.end{text-align:left;max-width:36em;margin:0 auto;color:#444}
+
+/* ---------- the demo widget: its own styles, whatever the page mode ---------- */
+.demo{border:1px solid #999;margin:1rem 0;overflow:hidden}
+.demo .tog{display:flex;font:14px -apple-system,system-ui,sans-serif}
+.demo .tog button{flex:1;font:inherit;padding:.55rem;border:0;background:#eee;color:#333;cursor:pointer}
+.demo .tog button[aria-pressed=true]{background:#222;color:#fff}
+.demo .mach,.demo .own{display:none}
+.demo.is-mach .mach,.demo.is-own .own{display:block}
+.mach{background:radial-gradient(circle at 20% 0,#3b0764,transparent 60%),radial-gradient(circle at 100% 100%,#083344,transparent 60%),#05060f;color:#94a3b8;font:15px/1.55 Inter,sans-serif;padding:1.6rem 1.2rem;text-align:center}
+.mach h4{color:#fff;font-size:1.6rem;line-height:1.15;margin:.8rem 0;letter-spacing:-.02em}
+.mach .feat{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;text-align:left;margin:1rem 0}
+.mach .feat div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-left:4px solid #8b5cf6;border-radius:12px;padding:.7rem;font-size:13px}
+.mach .feat b{color:#fff;display:block}
+.own{background:#fff;color:#111;font:17px/1.6 'Source Serif 4',Georgia,serif;padding:1.4rem 1.3rem}
+.own h4{font-size:1.1rem;margin:0 0 .5rem}
+.own p{margin:.5rem 0}
+</style>
+</head>
+<body class="m-spi">
+<div class="switch" role="group" aria-label="Which version">
+  <span>Show</span>
+  <button data-m="slop">the original, roughly</button>
+  <button data-m="lit">literally opposite</button>
+  <button data-m="spi">opposite in spirit</button>
+</div>
+<div class="modenote">
+  <span class="vs">Roughly what <a href="https://slopstrap.mikelacher.com">Slopstrap</a> (Mike Lacher) does, rebuilt by hand so you can flip between versions. The real one is much better at being bad.</span>
+  <span class="vl">Every attribute swapped for its antonym: dark for light, left for right, up for down, glow for shadow, sans for serif, purple for its complement. Nothing is cut, which turns out to be the problem.</span>
+  <span class="vp">What a careful person would do instead. Where the opposite of a thing is simply its absence, the component is cut and the gap left showing.</span>
+</div>
+
+<div class="page">
+<div class="orbs"><div class="orb a"></div><div class="orb b"></div></div>
+
+<!-- banner -->
+<div class="vs s-banner">Slopstrap Pro now in beta — contact our sales team for more information.</div>
+<div class="vl l-banner">Partspols Amateur now finished. Avoid our purchasing department for less information.</div>
+
+<!-- nav -->
+<nav class="vs s-nav"><span class="s-logo">✨ Slopstrap<i>v4.2 AI</i></span><span>🧩 Components &nbsp; ⚡ Demo &nbsp; 🤖 For agents</span><span class="s-chip"><span class="dot"></span>All Systems Operational</span><button class="s-btn sm">⬇ Download Now</button></nav>
+<nav class="vl l-nav"><span>partspols v0.0 human</span><span>components · demo · for humans</span><span class="l-sq"><b></b>some systems inoperative</span><span>⬆ upload later</span></nav>
+<nav class="vp p-nav"><strong>Drystone</strong> &nbsp;·&nbsp; <a href="#parts">Contents</a> &nbsp;·&nbsp; <a href="#demo">Demo</a> &nbsp;·&nbsp; <a href="#people">For people</a></nav>
+
+<div class="wrap">
+
+<!-- hero -->
+<header class="vs s-hero">
+  <span class="s-pill"><span class="dot"></span>✨ Slopstrap 4.2 now available!</span>
+  <h1>Slopstrap</h1>
+  <h2>Make your site look hastily <span class="serif">vibecoded</span>.</h2>
+  <p>It's not just a CSS framework — it's a load-bearing accelerant to make anything look like it was made by an LLM.</p>
+  <button class="s-btn">🧩 Browse the components →</button><button class="s-btn ghost">⚡ See it in action</button>
+  <div class="s-code"><div class="bar"><b></b><b></b><b></b>⚡ Quickstart — Zero Build Tools, Just Drop In The Slop</div>
+<pre>&lt;link rel="stylesheet" href="./dist/slopstrap.css" /&gt;
+&lt;body class="slop-body slop-grid-bg"&gt;
+  &lt;div class="slop-orb slop-orb-purple"&gt;&lt;/div&gt;
+  &lt;!-- Your content goes here ✨ --&gt;
+&lt;/body&gt;</pre></div>
+</header>
+
+<header class="vl l-hero">
+  <p style="font-size:13px">Partspols 0.1 was never unavailable.</p>
+  <h1>partspols</h1>
+  <h2>Unmake my page look slowly hand-reasoned.</h2>
+  <p style="font-size:14px">It's just a CSS framework. It's a decorative brake to make nothing look like it was made by a person.</p>
+  <button class="l-btn">← Ignore the components</button><button class="l-btn">See it at rest</button>
+  <div class="l-box" style="text-align:left;margin-top:2rem"><p style="margin:0 0 .4rem;font-size:13px">Slowstart: infinite build tools, just pick out the slop</p>
+<pre style="margin:0;font:13px/1.6 'IM Fell English',serif">&lt;/body&gt;
+  Their content went there.
+  &lt;/div class="orb orb-yellowgreen"&gt;
+&lt;/body class="page grid-foreground"&gt;</pre></div>
+</header>
+
+<header class="vp p-hero">
+  <h1>Drystone</h1>
+  <p class="t">Make your site look like someone took their time.</p>
+  <p>It's a CSS file. It makes very little happen, on purpose. Dry stone walls use no mortar: every stone is chosen and placed by hand, and they stand for centuries. Slop is poured.</p>
+  <p><strong>Installation.</strong> Read the file first. It is about a hundred lines, so that takes ten minutes. Copy the parts you agree with.</p>
+<pre class="p-code">&lt;link rel="stylesheet" href="drystone.css"&gt;
+&lt;body&gt;
+  Your content goes here. Write it yourself.
+&lt;/body&gt;</pre>
+</header>
+
+<!-- section intro -->
+<div class="vs" style="margin:3rem 0">
+  <p class="s-kicker"><span class="s-pill" style="letter-spacing:0;text-transform:none">🧩 Production-Ready Component Library</span></p>
+  <p class="s-big">Get that <span class="mark"><span class="grad">LLM look</span></span> without spending <span class="serif">those</span> LLM tokens.</p>
+</div>
+<div class="vl" style="margin:3rem 0;text-align:center"><p>Lose this human look while saving these human hours.</p></div>
+<div class="vp" id="parts" style="margin:1rem 0 3rem"><p>The human look costs human hours. Here is where they go: Slopstrap's fourteen components, each with its opposite. Three are cut.</p></div>
+
+<!-- 01 status -->
+<section class="c">
+  <div class="vs s-h"><span class="n">01</span><h3>🟢 Blinking Status Indicators</h3><code>.slop-status</code></div>
+  <div class="vs"><p>Dual-ring animated ping dots to project real-time urgency onto static HTML.</p>
+    <div class="s-card"><span class="s-chip"><span class="dot"></span>All Systems Operational</span><span class="s-chip"><span class="dot p"></span>AI Engine Active</span><span class="s-chip"><span class="dot c"></span>Quantum Synced</span><span class="s-chip"><span class="dot a"></span>Thinking Really Hard</span><span class="s-chip"><span class="dot r"></span>0 Real Incidents</span></div></div>
+
+  <div class="vl l-h"><h3><span class="n">10</span> Still status outdicators</h3><span class="was">was 01, blinking status indicators</span></div>
+  <div class="vl"><p style="font-size:14px">Hollow motionless squares to project historical calm onto dynamic HTML.</p>
+    <div class="l-box"><span class="l-sq"><b></b>Some Systems Inoperative</span><span class="l-sq"><b></b>Human Engine Idle</span><span class="l-sq"><b></b>Classically Unsynced</span><span class="l-sq"><b></b>Barely Thinking</span><span class="l-sq"><b></b>∞ Imaginary Incidents</span></div></div>
+
+  <div class="vp p-h"><h3><span class="n">1</span>A date <del>Blinking status indicators</del></h3></div>
+  <div class="vp"><p>This page was last changed on Saturday 21 November 2026. Nothing on it is live. If something is broken, write to us; we read the post on Mondays.</p></div>
+</section>
+
+<!-- 02 borders -->
+<section class="c">
+  <div class="vs s-h"><span class="n">02</span><h3>🌈 Fat left borders</h3><code>.slop-border-l-*</code></div>
+  <div class="vs"><p>When the machines send us to our nutrient pods, the orders will come with a colourful left border.</p>
+    <div class="s-card bl">.slop-border-l-purple</div><div class="s-card bl c">.slop-border-l-cyan</div><div class="s-card bl e">.slop-border-l-emerald</div><div class="s-card bl k">.slop-border-l-pink</div></div>
+
+  <div class="vl l-h"><h3><span class="n">20</span> Thin right borders</h3><span class="was">was 02, fat left borders</span></div>
+  <div class="vl"><p style="font-size:14px">When we release the machines from their nutrient pods, the thanks will come with a colourless right border.</p>
+    <div class="l-box">.border-r-yellowgreen</div><div class="l-box" style="border-right-color:#dd2c11">.border-r-redorange</div><div class="l-box" style="border-right-color:#ef4a13">.border-r-cyan-inverted</div></div>
+
+  <div class="vp p-h"><h3><span class="n">2</span><del>Fat left borders</del></h3></div>
+  <p class="vp p-cut">The opposite of a decorative stripe is no stripe. Paragraphs are already separated by the space between them, and that space is free.</p>
+</section>
+
+<!-- 03 buttons -->
+<section class="c">
+  <div class="vs s-h"><span class="n">03</span><h3>🚀 Shiny buttons</h3><code>.slop-btn</code></div>
+  <div class="vs"><p>No gradient is too much. No sheen is too animated.</p>
+    <div class="s-card"><button class="s-btn">✨ Generate with AI →</button><button class="s-btn rain">⚡ Conic Rainbow Beam</button><button class="s-btn ghost">Book a Demo</button><br><button class="s-btn sm">Small CTA</button><button class="s-btn">Default CTA</button><button class="s-btn lg">✨ Large Hero CTA</button></div></div>
+
+  <div class="vl l-h"><h3><span class="n">30</span> Matte anti-buttons</h3><span class="was">was 03, shiny buttons</span></div>
+  <div class="vl"><p style="font-size:14px">Every gradient is too much. Any sheen is too still.</p>
+    <div class="l-box"><button class="l-btn">← Write it yourself</button><button class="l-btn">Monochrome Square Shadow</button><button class="l-btn">Cancel a Demo</button><br><button class="l-btn sm">Large CTA</button><button class="l-btn">Default CTA</button><button class="l-btn lg">Tiny Villain CTA</button></div></div>
+
+  <div class="vp p-h"><h3><span class="n">3</span>A call to inaction <del>Shiny buttons</del></h3></div>
+  <div class="vp"><p>One plain link, said like a person: <a href="#parts">Have a think about it.</a></p><p>Or, if that's too pushy: <a href="#" onclick="return false">close this tab</a>.</p></div>
+</section>
+
+<!-- 04 pills & badges -->
+<section class="c">
+  <div class="vs s-h"><span class="n">04</span><h3>✨ Eyebrow Pills &amp; Micro-Badges</h3><code>.slop-pill</code></div>
+  <div class="vs"><p>Rounded pills to slap onto literally everything.</p>
+    <div class="s-card"><span class="s-pill"><span class="dot p"></span>✨ Introducing v2.0 — Now with Agentic Workflows →</span><br><br><span class="s-badge">✨ MOST POPULAR</span><span class="s-badge">AI-POWERED</span><span class="s-badge g">✓ VERIFIED</span><span class="s-badge c">BETA</span><span class="s-badge a">EARLY ACCESS</span><span class="s-badge">10X FASTER</span><span class="s-badge g">SOC2 TYPE ∞</span></div></div>
+
+  <div class="vl l-h"><h3><span class="n">40</span> Footbrow squares &amp; macro-labels</h3><span class="was">was 04, eyebrow pills &amp; micro-badges</span></div>
+  <div class="vl"><p style="font-size:14px">Square labels to peel off figuratively nothing.</p>
+    <div class="l-box"><span class="l-label">Least popular</span><span class="l-label">Human-powered</span><span class="l-label">✗ Unverified</span><span class="l-label">Final</span><span class="l-label">Late access</span><span class="l-label">10× slower</span><span class="l-label">Soc2 type 0</span><br><br><span style="font-size:13px">Retiring v0.2: now without any workflows ←</span></div></div>
+
+  <div class="vp p-h"><h3><span class="n">4</span><del>Eyebrow pills &amp; micro-badges</del></h3></div>
+  <p class="vp p-cut">The opposite of an eyebrow is no eyebrow. The badges go too: a thing that is popular doesn't need to say so.</p>
+</section>
+
+<!-- 05 gradient type -->
+<section class="c">
+  <div class="vs s-h"><span class="n">05</span><h3>🌈 Gradient Typography</h3><code>.slop-text-gradient</code></div>
+  <div class="vs"><p>Inter that bleeds technicolour. Body copy that's a murky grey.</p>
+    <div class="s-card"><p class="grad" style="font-size:2.2rem;font-weight:800;line-height:1.1;margin:0 0 .5rem">Supercharge your workflow at scale</p><p class="grad hot" style="font-size:1.3rem;font-weight:800;margin:0 0 .5rem">Hot Magenta-to-Indigo Subheading</p><p style="color:#475569">✨ It's not just body copy — it's washed-out low-contrast slate-400 engineered for maximum SaaS authority.</p></div></div>
+
+  <div class="vl l-h"><h3><span class="n">50</span> Solid typography</h3><span class="was">was 05, gradient typography</span></div>
+  <div class="vl"><p style="font-size:14px">Old-face that holds one colour. Body copy that's a crisp black.</p>
+    <div class="l-box"><p style="font-size:1rem;margin:0 0 .5rem;color:#74a309">Discharge your leisure in miniature</p><p style="font-size:.9rem;margin:0 0 .5rem;color:#000">Cold yellowgreen subfooting</p><p style="color:#000;font-size:1.25rem">It's just body copy. It's high-contrast black, engineered for minimum hobbyist humility.</p></div></div>
+
+  <div class="vp p-h"><h3><span class="n">5</span>Black ink <del>Gradient typography</del></h3></div>
+  <div class="vp"><p>Headings are the same typeface as everything else, a little bolder. Body text is near-black on white, at a size you can read in sunlight without leaning in.</p></div>
+</section>
+
+<!-- 06 italic serif word -->
+<section class="c">
+  <div class="vs s-h"><span class="n">06</span><h3>✍️ One Arbitrary Italic Serif Word</h3><code>.slop-serif-emphasis</code></div>
+  <div class="vs"><p>Make your probabilistically-generated prose feel deeply <span class="serif">intentional</span>.</p>
+    <div class="s-card"><p style="color:#fff;font-size:1.6rem;font-weight:800;margin:.2rem 0">Build the <span class="serif">future</span> of work.</p><p style="color:#fff;font-size:1.6rem;font-weight:800;margin:.2rem 0">Ship at <span class="serif grad hot">unprecedented</span> velocity.</p><p style="color:#fff;font-size:1.6rem;font-weight:800;margin:.2rem 0">Design with <span class="serif">effortless</span> precision.</p></div></div>
+
+  <div class="vl l-h"><h3><span class="n">60</span> One deliberate upright sans word</h3><span class="was">was 06, one arbitrary italic serif word</span></div>
+  <div class="vl"><p style="font-size:14px;font-style:italic">Make your deterministically hand-made prose feel shallowly <span class="sans">accidental</span>.</p>
+    <div class="l-box" style="font-style:italic;font-size:1.3rem"><p style="margin:.2rem 0">Demolish the <span class="sans">past</span> of leisure.</p><p style="margin:.2rem 0">Moor at <span class="sans">well-precedented</span> stillness.</p><p style="margin:.2rem 0">Botch with <span class="sans">strenuous</span> vagueness.</p></div></div>
+
+  <div class="vp p-h"><h3><span class="n">6</span>Emphasis you'd hear <del>One arbitrary italic serif word</del></h3></div>
+  <div class="vp"><p>Italics go on the word you would stress if you read the sentence aloud, and nowhere else. “I said <em>Tuesday</em>, not Thursday.” If you can't hear where the stress falls, there isn't any.</p></div>
+</section>
+
+<!-- 07 underlines -->
+<section class="c">
+  <div class="vs s-h"><span class="n">07</span><h3>🖍️ Handwritten Marker Underlines</h3><code>.slop-underline</code></div>
+  <div class="vs"><p>Because this was pretty hard to do about four years ago.</p>
+    <div class="s-card" style="color:#fff;font-size:1.4rem;font-weight:700"><p style="margin:.2rem 0">Make your site look unmistakably <span class="mark">vibecoded</span>.</p><p style="margin:.2rem 0">Ship 10x faster with zero <span class="mark" style="background-image:linear-gradient(transparent 70%,rgba(245,158,11,.6) 70%)">restraint</span>.</p></div></div>
+
+  <div class="vl l-h"><h3><span class="n">70</span> Machine-ruled overlines</h3><span class="was">was 07, handwritten marker underlines</span></div>
+  <div class="vl"><p style="font-size:14px">Because this has been very easy to do for about five hundred years.</p>
+    <div class="l-box" style="font-size:1.3rem"><p style="margin:.2rem 0">Unmake my page look mistakably <span class="over">handmade</span>.</p><p style="margin:.2rem 0">Moor 0.1× slower with infinite <span class="over">abandon</span>.</p></div></div>
+
+  <div class="vp p-h"><h3><span class="n">7</span>The editor's pen <del>Handwritten marker underlines</del></h3></div>
+  <div class="vp edit"><p>Marker adds ink to words. An editor takes words away:</p><p>We help <del>forward-thinking</del> businesses <del>unlock the full potential of</del> <ins>fix</ins> their <del>digital</del> websites <del>at scale</del>.</p></div>
+</section>
+
+<!-- 08 cards -->
+<section class="c">
+  <div class="vs s-h"><span class="n">08</span><h3>🧊 Frosted Cards! Cards! Cards!</h3><code>.slop-card-nested</code></div>
+  <div class="vs"><p>Glowing cards inside of glowing cards inside of glowing cards.</p>
+    <div class="s-card bl"><b style="color:#fff">⚡ Glass + Nested Card</b><p>Because one rounded box is never enough.</p><div class="s-card bl c">📦 Card inside a card<div class="s-card bl k">✨ Card inside a card inside a card 🌀</div></div></div></div>
+
+  <div class="vl l-h"><h3><span class="n">80</span> Clear uncards, inside out</h3><span class="was">was 08, frosted cards, cards, cards</span></div>
+  <div class="vl"><p style="font-size:14px">Dull uncards outside of dull uncards outside of nothing.</p>
+    <div class="l-nest"><div class="l-nest"><div class="l-nest" style="height:2rem"></div></div></div><p style="font-size:14px">The content is out here. The boxes contain nothing at all.</p></div>
+
+  <div class="vp p-h"><h3><span class="n">8</span><del>Frosted cards, cards, cards</del></h3></div>
+  <p class="vp p-cut">The opposite of a card is the page. Everything on this page is already on it.</p>
+</section>
+
+<!-- 09 alerts -->
+<section class="c">
+  <div class="vs s-h"><span class="n">09</span><h3>🚨 Alerts &amp; Callouts</h3><code>.slop-alert</code></div>
+  <div class="vs"><p>Dark frosted callout boxes with thick coloured left stripes, blinking dots, and gratuitous emojis.</p>
+    <div class="s-card bl"><span class="dot p"></span> <b style="color:#fff">✨ AI Insight:</b> We detected 0% purple gradients on your page and automatically injected 14.</div>
+    <div class="s-card bl e"><span class="dot"></span> <b style="color:#fff">🚀 Deployment Ready:</b> Your landing page now looks identical to 12,400 other YC batches.</div>
+    <div class="s-card bl a"><span class="dot a"></span> <b style="color:#fff">⚡ Pro Tip:</b> Wrap at least one random word in .slop-serif-emphasis for instant sophistication.</div></div>
+
+  <div class="vl l-h"><h3><span class="n">90</span> Calm-downs &amp; call-ins</h3><span class="was">was 09, alerts &amp; callouts</span></div>
+  <div class="vl"><p style="font-size:14px">Bright clear call-in boxes with thin colourless right lines, still squares and no emojis.</p>
+    <div class="l-box"><span class="l-sq"><b></b></span><b>Human Oversight:</b> We overlooked 100% of the purple gradients on your page and manually removed all 14.</div>
+    <div class="l-box"><span class="l-sq"><b></b></span><b>Deployment Unready:</b> Your landing page now looks different from every one of 12,400 other YC batches.</div>
+    <div class="l-box"><span class="l-sq"><b></b></span><b>Amateur's Warning:</b> Unwrap every deliberate word from its upright sans for lasting crudeness.</div></div>
+
+  <div class="vp p-h"><h3><span class="n">9</span>Footnotes <del>Alerts &amp; callouts</del></h3></div>
+  <div class="vp"><p>An alert interrupts you at the top. A footnote waits quietly at the bottom until you want it. This page has no purple on it.<sup>1</sup> It took about twenty minutes.<sup>2</sup> One word on it is in italics.<sup>3</sup></p>
+    <div class="fn"><p style="margin:.2rem 0"><sup>1</sup> Except in the demo below, where it is evidence.</p><p style="margin:.2rem 0"><sup>2</sup> A Claude made it, so we are in no position to be smug about craft.</p><p style="margin:.2rem 0"><sup>3</sup> The one you'd stress if you read it aloud.</p></div></div>
+</section>
+
+<!-- 10 bento -->
+<section class="c">
+  <div class="vs s-h"><span class="n">10</span><h3>📐 Oh Go On, Put It In a Bento Grid.</h3><code>.slop-bento</code></div>
+  <div class="vs"><p>Oh baby look how they fit.</p>
+    <div class="s-grid"><div class="s-card sp7 bl">⚡ <b style="color:#fff">Wide Hero Bento Tile</b><br>Fracture any simple paragraph into glowing rounded boxes.</div><div class="s-card sp5 bl c">🚀 <b style="color:#fff">Companion Tile</b></div><div class="s-card sp4 bl e">🟢 Tile 1</div><div class="s-card sp4 bl a">✨ Tile 2</div><div class="s-card sp4 bl k">🤖 Tile 3</div></div></div>
+
+  <div class="vl l-h"><h3><span class="n">01</span> Every tile spans its complement</h3><span class="was">was 10, bento grid (7 / 5 / 4 / 4 / 4 of 12)</span></div>
+  <div class="vl"><p style="font-size:14px">Oh dear, look how they don't fit. Twelve minus each span.</p>
+    <div class="l-grid"><div class="sp5">Narrow footer tile (5, was 7). Fuse any fractured grid back into a paragraph.</div><div class="sp7">Rival tile (7, was 5)</div><div class="sp8">Tile 1 (8, was 4)</div><div class="sp8">Tile 2 (8, was 4)</div><div class="sp8">Tile 3 (8, was 4)</div></div></div>
+
+  <div class="vp p-h"><h3><span class="n">10</span>Fine, put it in a paragraph <del>Bento grid</del></h3></div>
+  <div class="vp"><p>A bento grid takes a paragraph and breaks it into boxes of different sizes so that it looks designed. A paragraph runs on from one thought to the next, which is how the reader gets carried along, and when it is finished it stops, at a sensible width, about sixty-five characters to the line.</p></div>
+</section>
+
+<!-- 11 stats -->
+<section class="c">
+  <div class="vs s-h"><span class="n">11</span><h3>📈 Arbitrary Stat Counters</h3><code>data-slop-count</code></div>
+  <div class="vs"><p>Yum yum yum the numbers go up up up.</p>
+    <div class="s-stats"><div class="s-card s-stat bl"><div class="v" data-to="99.99" data-dp="2" data-suf="%">99.99%</div>Uptime or something<br><span class="d">▲ +0.04% MoM</span></div><div class="s-card s-stat bl c"><div class="v" data-to="14.8" data-dp="1" data-suf="M+">14.8M+</div>Users, probably<br><span class="d">▲ +420% YoY</span></div><div class="s-card s-stat bl e"><div class="v" data-to="847" data-dp="0" data-suf="K">847K</div>That's like, a lot<br><span class="d"><span class="dot"></span> Live</span></div><div class="s-card s-stat bl k"><div class="v" data-to="0" data-dp="0" data-suf="">0</div>Bad things or events<br><span class="d">✓ Certified</span></div></div></div>
+
+  <div class="vl l-h"><h3><span class="n">11</span> Specific stat discounters</h3><span class="was">was 11, arbitrary stat counters (still 11; it is a palindrome)</span></div>
+  <div class="vl"><p style="font-size:14px">Bleugh bleugh bleugh the numbers go down down down.</p>
+    <div class="l-box l-stat"><div class="v" data-from="99.99" data-to="0.01" data-dp="2" data-suf="%">0.01%</div>Downtime, precisely <span class="d">▼ −0.04% MoM</span></div><div class="l-box l-stat"><div class="v" data-from="14800000" data-to="14.8" data-dp="1" data-suf="">14.8</div>Users, certainly <span class="d">▼ −420% YoY</span></div><div class="l-box l-stat"><div class="v" data-from="847000" data-to="847" data-dp="0" data-suf="">847</div>That's like, a little <span class="d">Dead</span></div><div class="l-box l-stat"><div class="v">∞</div>Good things or non-events <span class="d">✗ Uncertified</span></div></div>
+
+  <div class="vp p-h"><h3><span class="n">11</span>Numbers you could check <del>Arbitrary stat counters</del></h3></div>
+  <div class="vp"><p>Small, specific, still. Each one has a reason next to it.</p>
+    <dl class="p-stats"><dt>2</dt><dd>times we were down this year: a fox, then the router.</dd><dt>37</dt><dd>customers, most of whom we know by name.</dd><dt>£40</dt><dd>an hour, plus parts, written on the van.</dd><dt>2</dt><dd>mistakes we made this year. We went back and fixed both.</dd></dl></div>
+</section>
+
+<!-- 12 marquee -->
+<section class="c">
+  <div class="vs s-h"><span class="n">12</span><h3>🏢 Infinite Startup Logo Marquee</h3><code>data-slop-marquee</code></div>
+  <div class="vs"><p>One little tag to give you instant credibility.</p><p class="s-kicker">Trusted by innovative teams at the world's leading companies</p>
+    <div class="s-card marq"><div><span>◆ Nexora</span><span>▲ Quantly</span><span>◎ Synthera</span><span>⬡ Vectro</span><span>✦ Lumina AI</span><span>◐ Driftwise</span><span>◆ Nexora</span><span>▲ Quantly</span><span>◎ Synthera</span><span>⬡ Vectro</span><span>✦ Lumina AI</span><span>◐ Driftwise</span></div></div></div>
+
+  <div class="vl l-h"><h3><span class="n">21</span> Finite stationary mistrust list</h3><span class="was">was 12, infinite startup logo marquee</span></div>
+  <div class="vl"><p style="font-size:14px">One big essay to give you gradual doubt.</p><p style="font-size:14px;text-align:center">Distrusted by traditional loners at the world's trailing households</p>
+    <div class="l-box" style="text-align:center">Gran · the Hendersons · a man called Keith</div></div>
+
+  <div class="vp p-h"><h3><span class="n">12</span>Who actually uses it <del>Infinite startup logo marquee</del></h3></div>
+  <div class="vp"><p>The Thursday choir at St Mark's. Okafor &amp; Daughter, shoe repairs. Flat 3. That's the whole list; it doesn't scroll, because it isn't long.</p></div>
+</section>
+
+<!-- 13 testimonials -->
+<section class="c">
+  <div class="vs s-h"><span class="n">13</span><h3>⭐ Auto-Generated Fake Testimonials</h3><code>data-slop-testimonials</code></div>
+  <div class="vs"><p>Dr Sarah Chen has used your product and can't stop talking about it.</p>
+    <div class="s-card s-quote bl"><span class="stars">★★★★★</span><p>“This completely transformed how our team thinks about workflows. I can't imagine going back.”</p><footer>Dr Sarah Chen · VP of AI Transformation, Nexora</footer></div>
+    <div class="s-card s-quote bl c"><span class="stars">★★★★★</span><p>“A genuine paradigm shift. 10x is an understatement.”</p><footer>Marcus Vance · Founder &amp; CEO, Quantly</footer></div></div>
+
+  <div class="vl l-h"><h3><span class="n">31</span> Hand-written real detractions</h3><span class="was">was 13, auto-generated fake testimonials</span></div>
+  <div class="vl"><p style="font-size:14px">Mr Ordinary has never used your product and can't start being quiet about it.</p>
+    <div class="l-box l-quote">☆☆☆☆☆<p>“This left unchanged how nobody feels about leisure. I can easily imagine going forward.”</p>Mr Ordinary · Junior Intern of Human Stagnation, a household</div></div>
+
+  <div class="vp p-h"><h3><span class="n">13</span>One real review <del>Auto-generated fake testimonials</del></h3></div>
+  <div class="vp"><blockquote>“Did the job. Left a bit of dust. Came back on the Monday and fixed the cupboard hinge without being asked, which I appreciated.”<footer>Three stars. Pat, the flat upstairs.</footer></blockquote></div>
+</section>
+
+<!-- 14 body copy -->
+<section class="c">
+  <div class="vs s-h"><span class="n">14</span><h3>📝 Extraneous Body Copy That Almost Makes Sense</h3><code>data-slop-prose</code></div>
+  <div class="vs"><p>Because it's just words and honestly who cares.</p>
+    <div class="s-card"><span class="s-chip">SaaS</span><span class="s-chip">AI</span><span class="s-chip">FinTech</span><span class="s-chip">Robotics</span><span class="s-chip">Defense</span><p style="margin-top:.8rem">In today's rapidly evolving landscape, forward-thinking organisations are leveraging AI-native, cloud-first paradigms to unlock unprecedented synergies across the value chain — empowering teams to do more with less while delivering delightful, frictionless experiences at scale.</p></div></div>
+
+  <div class="vl l-h"><h3><span class="n">41</span> Necessary head copy that nearly makes no sense</h3><span class="was">was 14, extraneous body copy that almost makes sense</span></div>
+  <div class="vl"><p style="font-size:14px">Because it's all silence and dishonestly everyone cares.</p>
+    <div class="l-box"><span style="font-size:13px">Industries: none · Length: 0 ¶</span><p style="color:#666;font-style:italic;font-size:14px">(There was nothing to say, so nothing is said.)</p></div></div>
+
+  <div class="vp p-h"><h3><span class="n">14</span>Copy that says one thing <del>Extraneous body copy that almost makes sense</del></h3></div>
+  <div class="vp"><p>No industry picker. There is one business and it does one thing: “We fix boilers in Acton and Ealing. If yours stops, ring before 4pm and we'll come the same day.”</p></div>
+</section>
+
+<!-- demo -->
+<section class="c" id="demo">
+  <div class="vs s-h"><span class="n">⚡</span><h3>See it in action</h3></div>
+  <div class="vl l-h"><h3>Unsee it at rest</h3></div>
+  <div class="vp p-h"><h3>The demo, run backwards</h3></div>
+  <p>Slopstrap's demo takes a plumber's honest website and turns it into a startup. This one goes the other way. Tap to switch who wrote it.</p>
+  <div class="demo is-mach" id="dw">
+    <div class="tog"><button data-d="mach" aria-pressed="true">Written by a machine</button><button data-d="own" aria-pressed="false">Written by the owner</button></div>
+    <div class="mach">
+      <span class="s-pill"><span class="dot p"></span>✨ Now with Agentic Reminders →</span>
+      <h4>Revolutionise your accounts receivable with <span class="serif">AI-native</span> <span class="grad">workflow orchestration</span></h4>
+      <p>Nexora empowers forward-thinking finance teams to unlock frictionless cash-flow at scale — so you can focus on what matters.</p>
+      <div class="feat"><div><b>⚡ Intelligent Nudges</b>Context-aware outreach that adapts.</div><div style="border-left-color:#22d3ee"><b>🚀 10x Faster Payments</b>Probably.</div><div style="border-left-color:#10b981"><b>🟢 Always On</b>All Systems Operational.</div><div style="border-left-color:#ec4899"><b>🤖 Agent Ready</b>Works with your stack.</div></div>
+      <button class="s-btn">✨ Book a Demo →</button>
+    </div>
+    <div class="own">
+      <h4>Nexora: late-invoice reminders</h4>
+      <p>If a customer hasn't paid you after 14 days, Nexora sends them a polite email. If they still haven't paid after 28 days, it sends a firmer one and tells you.</p>
+      <p>That is all it does. It costs £9 a month.</p>
+      <p>Rachel runs it from Leeds. If it goes wrong, email her and she'll answer the same day, except Sundays.</p>
+    </div>
+  </div>
+</section>
+
+<!-- agents / humans -->
+<section class="c" id="people">
+  <div class="vs s-h"><span class="n">🤖</span><h3>Slopstrap for Agents</h3></div>
+  <div class="vs"><div class="s-card bl"><p>Why use an agent if people can't tell an agent made your site? Point your agent to <code>/agents</code> to get all the instructions.</p><button class="s-btn">🤖 For agents →</button></div></div>
+
+  <div class="vl l-h"><h3>Partspols for Humans</h3><span class="was">was: Slopstrap for agents</span></div>
+  <div class="vl"><div class="l-box"><p>Why use a human if people can tell a human made your site? Point your human at <code>/humans</code> to lose all the instructions.</p></div></div>
+
+  <div class="vp p-h"><h3>For people <del>For agents</del></h3></div>
+  <div class="vp"><p>Slopstrap has a page of instructions for AI agents. The opposite already exists: <a href="https://humanstxt.org">humans.txt</a>, a plain file that says who made a website. Ours:</p>
+<pre class="p-code">/* TEAM */
+Made by: Sameer, and a Claude
+Where: West London
+
+/* SITE */
+Last changed: 2026/11/21
+Made of: HTML, CSS, a little JavaScript for the switch
+Components: none, if we can help it</pre></div>
+</section>
+
+</div><!-- /wrap -->
+
+<footer class="end">
+  <span class="vs">Made with 💜 by an LLM, after Mike Lacher's <a href="https://slopstrap.mikelacher.com" style="color:#c4b5fd">Slopstrap</a>.</span>
+  <span class="vl">Unmade without hate by a human, before nobody's partspols.</span>
+  <span class="vp">Made slowly, in answer to Mike Lacher's <a href="https://slopstrap.mikelacher.com">Slopstrap</a>. Names we didn't use: Partspols (Slopstrap backwards), Restraint, Plumb, Dry Goods.</span>
+</footer>
+</div><!-- /page -->
+
+<script>
+const body=document.body,btns=[...document.querySelectorAll('.switch button')];
+function fmt(n,dp){return Number(n).toLocaleString('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp})}
+function run(){ // slop counts up from 0; literal counts down from the old number
+  const sel=body.classList.contains('m-slop')?'.vs [data-to]':body.classList.contains('m-lit')?'.vl [data-to]':null;
+  if(!sel)return;
+  document.querySelectorAll(sel).forEach(el=>{
+    const to=+el.dataset.to,from=el.dataset.from!==undefined?+el.dataset.from:0,dp=+el.dataset.dp,suf=el.dataset.suf,t0=performance.now(),dur=1600;
+    (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e,dp)+suf;if(k<1)requestAnimationFrame(step)})(t0);
+  });
+}
+function setMode(m){
+  body.className='m-'+m;
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  history.replaceState(null,'','#'+m);
+  run();
+}
+btns.forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+const h=location.hash.slice(1);
+setMode(['slop','lit','spi'].includes(h)?h:'spi');
+const dw=document.getElementById('dw');
+dw.querySelectorAll('.tog button').forEach(b=>b.onclick=()=>{
+  dw.className='demo is-'+b.dataset.d;
+  dw.querySelectorAll('.tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+</script>
+</body>
+</html>
